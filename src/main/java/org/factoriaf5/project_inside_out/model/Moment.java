@@ -14,3 +14,12 @@ public class Moment {
     private LocalDateTime updatedAt;
 
 }
+
+public Moment(String title, String description, Emotion emotion, LocalDate momentDate) {
+    this.title = title;
+    this.description = description;
+    this.emotion = emotion;
+    this.momentDate = momentDate;
+    this.createdAt = LocalDateTime.now();
+    this.updatedAt = LocalDateTime.now();
+}
