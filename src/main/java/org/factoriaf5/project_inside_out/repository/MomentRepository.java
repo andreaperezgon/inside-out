@@ -14,5 +14,9 @@ public class MomentRepository {
         this.moments = new HashMap<>();
         this.nextId = 1;
     }
-
+public void save(Moment moment) {
+    moment.setId(nextId);
+    moments.put(nextId, moment);
+    nextId++;
+}
 }

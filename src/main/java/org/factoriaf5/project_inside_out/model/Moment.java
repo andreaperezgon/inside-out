@@ -22,4 +22,11 @@ public Moment(String title, String description, Emotion emotion, LocalDate momen
     this.createdAt = LocalDateTime.now();
     this.updatedAt = LocalDateTime.now();
 }
+public int getId() {
+    return id;
+}
+
+public void setId(int id) {
+    this.id = id;
+}
 }
