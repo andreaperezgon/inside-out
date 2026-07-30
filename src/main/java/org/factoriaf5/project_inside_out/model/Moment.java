@@ -29,4 +29,27 @@ public int getId() {
 public void setId(int id) {
     this.id = id;
 }
+public String getTitle() {
+    return title;
+}
+
+public String getDescription() {
+    return description;
+}
+
+public Emotion getEmotion() {
+    return emotion;
+}
+
+public LocalDate getMomentDate() {
+    return momentDate;
+}
+
+public LocalDateTime getCreatedAt() {
+    return createdAt;
+}
+
+public LocalDateTime getUpdatedAt() {
+    return updatedAt;
+}
 }
