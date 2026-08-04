@@ -36,4 +36,10 @@ public List<Moment> getMomentsByEmotion(Emotion emotion) {
             .filter(moment -> moment.getEmotion() == emotion)
             .toList();
 }
+public List<Moment> getMomentsByDate(LocalDate date) {
+    return repository.findAll()
+            .stream()
+            .filter(moment -> moment.getMomentDate().equals(date))
+            .toList();
+}
 }
