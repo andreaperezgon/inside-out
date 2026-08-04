@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.factoriaf5.project_inside_out.model.Moment;
 
@@ -23,5 +24,8 @@ public void save(Moment moment) {
 }
 public List<Moment> findAll() {
     return new ArrayList<>(moments.values());
+}
+public Optional<Moment> findById(int id) {
+    return Optional.ofNullable(moments.get(id));
 }
 }
