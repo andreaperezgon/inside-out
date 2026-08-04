@@ -1,17 +1,25 @@
+
+
 package org.factoriaf5.project_inside_out;
 
-/**
- * Hello world!
- */
+import org.factoriaf5.project_inside_out.repository.MomentRepository;
+import org.factoriaf5.project_inside_out.service.MomentService;
+import org.factoriaf5.project_inside_out.ui.ConsoleUI;
+
 public final class App {
+
     private App() {
     }
 
-    /**
-     * Says hello to the world.
-     * @param args The arguments of the program.
-     */
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+
+        MomentRepository repository = new MomentRepository();
+
+        MomentService service = new MomentService(repository);
+
+        ConsoleUI consoleUI = new ConsoleUI(service);
+
+        consoleUI.start();
     }
 }
+
