@@ -2,6 +2,8 @@ package org.factoriaf5.project_inside_out.repository;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.factoriaf5.project_inside_out.model.Moment;
 
@@ -18,5 +20,8 @@ public void save(Moment moment) {
     moment.setId(nextId);
     moments.put(nextId, moment);
     nextId++;
+}
+public List<Moment> findAll() {
+    return new ArrayList<>(moments.values());
 }
 }
