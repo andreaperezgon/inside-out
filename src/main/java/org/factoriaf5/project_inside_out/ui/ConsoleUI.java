@@ -3,6 +3,9 @@ package org.factoriaf5.project_inside_out.ui;
 import java.util.Scanner;
 
 import org.factoriaf5.project_inside_out.service.MomentService;
+import java.time.LocalDate;
+
+import org.factoriaf5.project_inside_out.model.Emotion;
 
 public class ConsoleUI {
 
@@ -13,6 +16,34 @@ public class ConsoleUI {
         this.service = service;
         this.scanner = new Scanner(System.in);
     }
+ private void addMoment() {
+
+    System.out.print("Ingrese el título: ");
+    String title = scanner.nextLine();
+
+    System.out.print("Ingrese la fecha (yyyy-MM-dd): ");
+    LocalDate momentDate = LocalDate.parse(scanner.nextLine());
+
+    System.out.print("Ingrese la descripción: ");
+    String description = scanner.nextLine();
+
+    System.out.println("\nSeleccione una emoción:");
+
+    Emotion[] emotions = Emotion.values();
+
+    for (int i = 0; i < emotions.length; i++) {
+        System.out.println((i + 1) + ". " + emotions[i]);
+    }
+
+    System.out.print("Ingrese una opción: ");
+    int option = Integer.parseInt(scanner.nextLine());
+
+    Emotion emotion = emotions[option - 1];
+
+    service.createMoment(title, description, emotion, momentDate);
+
+    System.out.println("\nMomento vivido añadido correctamente.");
+}
     public void start() {
 
     boolean running = true;
@@ -32,8 +63,8 @@ public class ConsoleUI {
         switch (option) {
 
             case 1:
-                System.out.println("Opción añadir momento");
-                break;
+                 addMoment();
+                 break;
 
             case 2:
                 System.out.println("Opción ver momentos");
