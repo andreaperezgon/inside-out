@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import org.factoriaf5.project_inside_out.model.Emotion;
 import org.factoriaf5.project_inside_out.model.Moment;
 import org.factoriaf5.project_inside_out.repository.MomentRepository;
-
+import java.util.List;
 public class MomentService {
 
     private final MomentRepository repository;
@@ -24,4 +24,7 @@ public class MomentService {
         repository.save(moment);
         return moment;
     }
+    public List<Moment> getAllMoments() {
+    return repository.findAll();
+}
 }
