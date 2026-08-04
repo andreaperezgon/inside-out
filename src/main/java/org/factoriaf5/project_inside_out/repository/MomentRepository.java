@@ -28,4 +28,7 @@ public List<Moment> findAll() {
 public Optional<Moment> findById(int id) {
     return Optional.ofNullable(moments.get(id));
 }
+public boolean deleteById(int id) {
+    return moments.remove(id) != null;
+}
 }
