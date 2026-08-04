@@ -30,4 +30,10 @@ public class MomentService {
 public boolean deleteMoment(int id) {
     return repository.deleteById(id);
 }
+public List<Moment> getMomentsByEmotion(Emotion emotion) {
+    return repository.findAll()
+            .stream()
+            .filter(moment -> moment.getEmotion() == emotion)
+            .toList();
+}
 }
