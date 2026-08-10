@@ -12,7 +12,6 @@ public final class App {
     }
 
     public static void main(String[] args) {
-
         MomentRepository repository = new MomentRepository();
 
         MomentService service = new MomentService(repository);

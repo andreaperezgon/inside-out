@@ -71,12 +71,12 @@ public class ConsoleUI {
                 break;
 
             case 3:
-                System.out.println("Opción eliminar");
-                break;
+               deleteMoment();
+               break;
 
             case 4:
-                System.out.println("Opción filtrar");
-                break;
+               filterMoments();
+               break;
 
             case 5:
                 running = false;
@@ -92,5 +92,63 @@ public class ConsoleUI {
         private void showAllMoments() {
     service.getAllMoments()
             .forEach(System.out::println);
+}
+private void deleteMoment() {
+
+    System.out.print("Ingrese el identificador del momento: ");
+    int id = Integer.parseInt(scanner.nextLine());
+
+    boolean deleted = service.deleteMoment(id);
+
+    if (deleted) {
+        System.out.println("Momento vivido eliminado correctamente.");
+    } else {
+        System.out.println("No existe ningún momento con ese identificador.");
+    }
+}
+private void filterMoments() {
+
+    System.out.println("\nFiltrar por:");
+    System.out.println("1. Emoción");
+    System.out.println("2. Fecha");
+    System.out.print("Ingrese una opción: ");
+
+    int option = Integer.parseInt(scanner.nextLine());
+
+    switch (option) {
+        case 1:
+            filterByEmotion();
+            break;
+
+        case 2:
+            filterByDate();
+            break;
+
+        default:
+            System.out.println("Opción no válida.");
+    }
+}
+
+private void filterByEmotion() {
+
+    System.out.println("\nSeleccione una emoción:");
+
+    Emotion[] emotions = Emotion.values();
+
+    for (int i = 0; i < emotions.length; i++) {
+        System.out.println((i + 1) + ". " + emotions[i]);
+    }
+
+    System.out.print("Ingrese una opción: ");
+    int option = Integer.parseInt(scanner.nextLine());
+
+    Emotion emotion = emotions[option - 1];
+
+    service.getMomentsByEmotion(emotion)
+            .forEach(System.out::println);
+}
+
+private void filterByDate() {
+
 }
 }
