@@ -150,5 +150,10 @@ private void filterByEmotion() {
 
 private void filterByDate() {
 
+    System.out.print("Ingrese la fecha (yyyy-MM-dd): ");
+    LocalDate date = LocalDate.parse(scanner.nextLine());
+
+    service.getMomentsByDate(date)
+            .forEach(System.out::println);
 }
 }
