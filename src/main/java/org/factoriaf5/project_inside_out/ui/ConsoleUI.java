@@ -6,16 +6,21 @@ import org.factoriaf5.project_inside_out.service.MomentService;
 import java.time.LocalDate;
 
 import org.factoriaf5.project_inside_out.model.Emotion;
+import org.factoriaf5.project_inside_out.service.AuthenticationService;
 
 public class ConsoleUI {
 
     private final MomentService service;
+    private final AuthenticationService authenticationService;
     private final Scanner scanner;
+    
 
-    public ConsoleUI(MomentService service) {
-        this.service = service;
-        this.scanner = new Scanner(System.in);
-    }
+   public ConsoleUI(MomentService service, AuthenticationService authenticationService) {
+    this.service = service;
+    this.authenticationService = authenticationService;
+    this.scanner = new Scanner(System.in);
+}
+    
  private void addMoment() {
 
     System.out.print("Ingrese el título: ");
@@ -44,7 +49,23 @@ public class ConsoleUI {
 
     System.out.println("\nMomento vivido añadido correctamente.");
 }
+private boolean login() {
+
+    System.out.print("Ingrese la contraseña: ");
+    String password = scanner.nextLine();
+
+    if (authenticationService.authenticate(password)) {
+        System.out.println("Acceso concedido.");
+        return true;
+    }
+
+    System.out.println("Contraseña incorrecta.");
+    return false;
+}
     public void start() {
+        if (!login()) {
+    return;
+}
 
     boolean running = true;
 

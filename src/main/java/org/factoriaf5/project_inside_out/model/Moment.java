@@ -60,4 +60,11 @@ public String toString() {
             + ". Descripción: " + description
             + ". Emoción: " + emotion;
 }
+public void update(String title, String description, Emotion emotion, LocalDate momentDate) {
+    this.title = title;
+    this.description = description;
+    this.emotion = emotion;
+    this.momentDate = momentDate;
+    this.updatedAt = LocalDateTime.now();
+}
 }
