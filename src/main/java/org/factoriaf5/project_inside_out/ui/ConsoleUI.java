@@ -6,21 +6,25 @@ import java.util.Scanner;
 import org.factoriaf5.project_inside_out.model.Emotion;
 import org.factoriaf5.project_inside_out.service.AuthenticationService;
 import org.factoriaf5.project_inside_out.service.MomentService;
+import org.factoriaf5.project_inside_out.service.CsvExportService;
 
 public class ConsoleUI {
 
     private final MomentService service;
     private final AuthenticationService authenticationService;
+    private final CsvExportService csvExportService;
     private final Scanner scanner;
 
-    public ConsoleUI(
-            MomentService service,
-            AuthenticationService authenticationService) {
+public ConsoleUI(
+        MomentService service,
+        AuthenticationService authenticationService,
+        CsvExportService csvExportService) {
 
-        this.service = service;
-        this.authenticationService = authenticationService;
-        this.scanner = new Scanner(System.in);
-    }
+    this.service = service;
+    this.authenticationService = authenticationService;
+    this.csvExportService = csvExportService;
+    this.scanner = new Scanner(System.in);
+}
 
     private void addMoment() {
 
@@ -228,6 +232,10 @@ public class ConsoleUI {
                     break;
 
                 case 6:
+                    exportCsv();
+                    break;
+
+                case 7:
                     running = false;
                     System.out.println("¡Hasta la próxima!");
                     break;
@@ -237,4 +245,16 @@ public class ConsoleUI {
             }
         }
     }
+    private void exportCsv() {
+
+    boolean exported = csvExportService.export(
+            service.getAllMoments(),
+            "momentos.csv");
+
+    if (exported) {
+        System.out.println("Archivo CSV generado correctamente.");
+    } else {
+        System.out.println("No se pudo generar el archivo CSV.");
+    }
+}
 }
