@@ -52,4 +52,12 @@ public LocalDateTime getCreatedAt() {
 public LocalDateTime getUpdatedAt() {
     return updatedAt;
 }
+@Override
+public String toString() {
+    return id
+            + ". Ocurrió el: " + momentDate
+            + ". Título: " + title
+            + ". Descripción: " + description
+            + ". Emoción: " + emotion;
+}
 }

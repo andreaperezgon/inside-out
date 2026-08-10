@@ -67,7 +67,7 @@ public class ConsoleUI {
                  break;
 
             case 2:
-                System.out.println("Opción ver momentos");
+                showAllMoments();
                 break;
 
             case 3:
@@ -87,5 +87,10 @@ public class ConsoleUI {
                 System.out.println("Opción no válida.");
         }
     }
+
+    }
+        private void showAllMoments() {
+    service.getAllMoments()
+            .forEach(System.out::println);
 }
 }
