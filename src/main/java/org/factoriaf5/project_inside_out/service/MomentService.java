@@ -6,6 +6,8 @@ import org.factoriaf5.project_inside_out.model.Emotion;
 import org.factoriaf5.project_inside_out.model.Moment;
 import org.factoriaf5.project_inside_out.repository.MomentRepository;
 import java.util.List;
+import java.util.Optional;
+
 public class MomentService {
 
     private final MomentRepository repository;
@@ -41,5 +43,23 @@ public List<Moment> getMomentsByDate(LocalDate date) {
             .stream()
             .filter(moment -> moment.getMomentDate().equals(date))
             .toList();
+}
+public boolean updateMoment(
+        int id,
+        String title,
+        String description,
+        Emotion emotion,
+        LocalDate momentDate) {
+
+    Optional<Moment> momentOptional = repository.findById(id);
+
+    if (momentOptional.isEmpty()) {
+        return false;
+    }
+
+    Moment moment = momentOptional.get();
+    moment.update(title, description, emotion, momentDate);
+
+    return true;
 }
 }
