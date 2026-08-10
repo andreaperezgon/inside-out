@@ -1,107 +1,140 @@
 package org.factoriaf5.project_inside_out.ui;
 
-import java.util.Scanner;
-
-import org.factoriaf5.project_inside_out.service.MomentService;
 import java.time.LocalDate;
+import java.util.Scanner;
 
 import org.factoriaf5.project_inside_out.model.Emotion;
 import org.factoriaf5.project_inside_out.service.AuthenticationService;
+import org.factoriaf5.project_inside_out.service.MomentService;
 
 public class ConsoleUI {
 
     private final MomentService service;
     private final AuthenticationService authenticationService;
     private final Scanner scanner;
-    
 
-   public ConsoleUI(MomentService service, AuthenticationService authenticationService) {
-    this.service = service;
-    this.authenticationService = authenticationService;
-    this.scanner = new Scanner(System.in);
-}
-    
- private void addMoment() {
+    public ConsoleUI(
+            MomentService service,
+            AuthenticationService authenticationService) {
 
-    System.out.print("Ingrese el título: ");
-    String title = scanner.nextLine();
-
-    System.out.print("Ingrese la fecha (yyyy-MM-dd): ");
-    LocalDate momentDate = LocalDate.parse(scanner.nextLine());
-
-    System.out.print("Ingrese la descripción: ");
-    String description = scanner.nextLine();
-
-    System.out.println("\nSeleccione una emoción:");
-
-    Emotion[] emotions = Emotion.values();
-
-    for (int i = 0; i < emotions.length; i++) {
-        System.out.println((i + 1) + ". " + emotions[i]);
+        this.service = service;
+        this.authenticationService = authenticationService;
+        this.scanner = new Scanner(System.in);
     }
 
-    System.out.print("Ingrese una opción: ");
-    int option = Integer.parseInt(scanner.nextLine());
+    private void addMoment() {
 
-    Emotion emotion = emotions[option - 1];
+        System.out.print("Ingrese el título: ");
+        String title = scanner.nextLine();
 
-    service.createMoment(title, description, emotion, momentDate);
+        System.out.print("Ingrese la fecha (yyyy-MM-dd): ");
+        LocalDate momentDate = LocalDate.parse(scanner.nextLine());
 
-    System.out.println("\nMomento vivido añadido correctamente.");
-}
-private boolean login() {
+        System.out.print("Ingrese la descripción: ");
+        String description = scanner.nextLine();
 
-    System.out.print("Ingrese la contraseña: ");
-    String password = scanner.nextLine();
+        System.out.println("\nSeleccione una emoción:");
 
-    if (authenticationService.authenticate(password)) {
-        System.out.println("Acceso concedido.");
-        return true;
+        Emotion[] emotions = Emotion.values();
+
+        for (int i = 0; i < emotions.length; i++) {
+            System.out.println((i + 1) + ". " + emotions[i]);
+        }
+
+        System.out.print("Ingrese una opción: ");
+        int option = Integer.parseInt(scanner.nextLine());
+
+        Emotion emotion = emotions[option - 1];
+
+        service.createMoment(
+                title,
+                description,
+                emotion,
+                momentDate);
+
+        System.out.println("Momento vivido añadido correctamente.");
     }
 
-    System.out.println("Contraseña incorrecta.");
-    return false;
-}
-    public void start() {
-        if (!login()) {
-    return;
-}
+    private void showAllMoments() {
 
-    boolean running = true;
+        System.out.println("\nLista de momentos vividos:");
 
-    while (running) {
+        service.getAllMoments()
+                .forEach(System.out::println);
+    }
 
-        System.out.println("\n===== MI DIARIO =====");
-        System.out.println("1. Añadir momento");
-        System.out.println("2. Ver todos los momentos");
-        System.out.println("3. Eliminar un momento");
-        System.out.println("4. Filtrar momentos");
-        System.out.println("5. Salir");
-        System.out.print("Seleccione una opción: ");
+    private void deleteMoment() {
+
+        System.out.print("Ingrese el identificador del momento: ");
+        int id = Integer.parseInt(scanner.nextLine());
+
+        boolean deleted = service.deleteMoment(id);
+
+        if (deleted) {
+            System.out.println("Momento vivido eliminado correctamente.");
+        } else {
+            System.out.println("No existe ningún momento con ese identificador.");
+        }
+    }
+
+    private void updateMoment() {
+
+        System.out.print("Ingrese el identificador del momento: ");
+        int id = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Nuevo título: ");
+        String title = scanner.nextLine();
+
+        System.out.print("Nueva fecha (yyyy-MM-dd): ");
+        LocalDate momentDate = LocalDate.parse(scanner.nextLine());
+
+        System.out.print("Nueva descripción: ");
+        String description = scanner.nextLine();
+
+        System.out.println("\nSeleccione una emoción:");
+
+        Emotion[] emotions = Emotion.values();
+
+        for (int i = 0; i < emotions.length; i++) {
+            System.out.println((i + 1) + ". " + emotions[i]);
+        }
+
+        System.out.print("Ingrese una opción: ");
+        int option = Integer.parseInt(scanner.nextLine());
+
+        Emotion emotion = emotions[option - 1];
+
+        boolean updated = service.updateMoment(
+                id,
+                title,
+                description,
+                emotion,
+                momentDate);
+
+        if (updated) {
+            System.out.println("Momento actualizado correctamente.");
+        } else {
+            System.out.println("No existe ningún momento con ese identificador.");
+        }
+    }
+
+    private void filterMoments() {
+
+        System.out.println("\nFiltrar por:");
+        System.out.println("1. Emoción");
+        System.out.println("2. Fecha");
+        System.out.print("Ingrese una opción: ");
 
         int option = Integer.parseInt(scanner.nextLine());
 
         switch (option) {
 
             case 1:
-                 addMoment();
-                 break;
-
-            case 2:
-                showAllMoments();
+                filterByEmotion();
                 break;
 
-            case 3:
-               deleteMoment();
-               break;
-
-            case 4:
-               filterMoments();
-               break;
-
-            case 5:
-                running = false;
-                System.out.println("¡Hasta la próxima!");
+            case 2:
+                filterByDate();
                 break;
 
             default:
@@ -109,72 +142,99 @@ private boolean login() {
         }
     }
 
-    }
-        private void showAllMoments() {
-    service.getAllMoments()
-            .forEach(System.out::println);
-}
-private void deleteMoment() {
+    private void filterByEmotion() {
 
-    System.out.print("Ingrese el identificador del momento: ");
-    int id = Integer.parseInt(scanner.nextLine());
+        System.out.println("\nSeleccione una emoción:");
 
-    boolean deleted = service.deleteMoment(id);
+        Emotion[] emotions = Emotion.values();
 
-    if (deleted) {
-        System.out.println("Momento vivido eliminado correctamente.");
-    } else {
-        System.out.println("No existe ningún momento con ese identificador.");
-    }
-}
-private void filterMoments() {
+        for (int i = 0; i < emotions.length; i++) {
+            System.out.println((i + 1) + ". " + emotions[i]);
+        }
 
-    System.out.println("\nFiltrar por:");
-    System.out.println("1. Emoción");
-    System.out.println("2. Fecha");
-    System.out.print("Ingrese una opción: ");
+        System.out.print("Ingrese una opción: ");
+        int option = Integer.parseInt(scanner.nextLine());
 
-    int option = Integer.parseInt(scanner.nextLine());
+        Emotion emotion = emotions[option - 1];
 
-    switch (option) {
-        case 1:
-            filterByEmotion();
-            break;
-
-        case 2:
-            filterByDate();
-            break;
-
-        default:
-            System.out.println("Opción no válida.");
-    }
-}
-
-private void filterByEmotion() {
-
-    System.out.println("\nSeleccione una emoción:");
-
-    Emotion[] emotions = Emotion.values();
-
-    for (int i = 0; i < emotions.length; i++) {
-        System.out.println((i + 1) + ". " + emotions[i]);
+        service.getMomentsByEmotion(emotion)
+                .forEach(System.out::println);
     }
 
-    System.out.print("Ingrese una opción: ");
-    int option = Integer.parseInt(scanner.nextLine());
+    private void filterByDate() {
 
-    Emotion emotion = emotions[option - 1];
+        System.out.print("Ingrese la fecha (yyyy-MM-dd): ");
+        LocalDate date = LocalDate.parse(scanner.nextLine());
 
-    service.getMomentsByEmotion(emotion)
-            .forEach(System.out::println);
-}
+        service.getMomentsByDate(date)
+                .forEach(System.out::println);
+    }
 
-private void filterByDate() {
+    private boolean login() {
 
-    System.out.print("Ingrese la fecha (yyyy-MM-dd): ");
-    LocalDate date = LocalDate.parse(scanner.nextLine());
+        System.out.print("Ingrese la contraseña: ");
+        String password = scanner.nextLine();
 
-    service.getMomentsByDate(date)
-            .forEach(System.out::println);
-}
+        if (authenticationService.authenticate(password)) {
+            System.out.println("Acceso concedido.");
+            return true;
+        }
+
+        System.out.println("Contraseña incorrecta.");
+        return false;
+    }
+
+    public void start() {
+
+        if (!login()) {
+            return;
+        }
+
+        boolean running = true;
+
+        while (running) {
+
+            System.out.println("\n===== MI DIARIO =====");
+            System.out.println("1. Añadir momento");
+            System.out.println("2. Ver todos los momentos");
+            System.out.println("3. Eliminar un momento");
+            System.out.println("4. Modificar un momento");
+            System.out.println("5. Filtrar momentos");
+            System.out.println("6. Salir");
+            System.out.print("Seleccione una opción: ");
+
+            int option = Integer.parseInt(scanner.nextLine());
+
+            switch (option) {
+
+                case 1:
+                    addMoment();
+                    break;
+
+                case 2:
+                    showAllMoments();
+                    break;
+
+                case 3:
+                    deleteMoment();
+                    break;
+
+                case 4:
+                    updateMoment();
+                    break;
+
+                case 5:
+                    filterMoments();
+                    break;
+
+                case 6:
+                    running = false;
+                    System.out.println("¡Hasta la próxima!");
+                    break;
+
+                default:
+                    System.out.println("Opción no válida.");
+            }
+        }
+    }
 }
