@@ -1,7 +1,9 @@
 package org.factoriaf5.project_inside_out;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 
@@ -11,7 +13,8 @@ import org.factoriaf5.project_inside_out.repository.MomentRepository;
 import org.factoriaf5.project_inside_out.service.MomentService;
 import org.junit.jupiter.api.Test;
 import java.util.List;
-
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 public class MomentServiceTest {
 
     @Test
@@ -55,5 +58,33 @@ void shouldGetAllMoments() {
     List<Moment> moments = service.getAllMoments();
 
     assertEquals(2, moments.size());
+}
+@Test
+void shouldDeleteMoment() {
+
+    MomentRepository repository = new MomentRepository();
+    MomentService service = new MomentService(repository);
+
+    Moment moment = service.createMoment(
+            "Momento para borrar",
+            "Este momento será eliminado",
+            Emotion.TRISTEZA,
+            LocalDate.of(2026, 8, 10));
+
+    boolean deleted = service.deleteMoment(moment.getId());
+
+    assertTrue(deleted);
+    assertEquals(0, service.getAllMoments().size());
+}
+
+@Test
+void shouldReturnFalseWhenDeletingNonExistingMoment() {
+
+    MomentRepository repository = new MomentRepository();
+    MomentService service = new MomentService(repository);
+
+    boolean deleted = service.deleteMoment(999);
+
+    assertFalse(deleted);
 }
 }
