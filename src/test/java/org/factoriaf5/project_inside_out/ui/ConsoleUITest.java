@@ -286,4 +286,35 @@ void shouldFilterMomentsByEmotion() {
 
     consoleUI.start();
 }
+@Test
+void shouldFilterMomentsByDate() {
+
+    String input =
+            "insideout123\n"
+                    + "5\n"
+                    + "2\n"
+                    + "2026-08-12\n"
+                    + "7\n";
+
+    System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+    MomentService momentService = mock(MomentService.class);
+    AuthenticationService authenticationService =
+            mock(AuthenticationService.class);
+    CsvExportService csvExportService =
+            mock(CsvExportService.class);
+
+    when(authenticationService.authenticate("insideout123"))
+            .thenReturn(true);
+
+    when(momentService.getMomentsByDate(LocalDate.of(2026, 8, 12)))
+            .thenReturn(java.util.List.of());
+
+    ConsoleUI consoleUI = new ConsoleUI(
+            momentService,
+            authenticationService,
+            csvExportService);
+
+    consoleUI.start();
+}
 }
