@@ -135,4 +135,45 @@ void shouldFilterMomentsByDate() {
     assertEquals(1, moments.size());
     assertEquals(date, moments.get(0).getMomentDate());
 }
+@Test
+void shouldUpdateMoment() {
+
+    MomentRepository repository = new MomentRepository();
+    MomentService service = new MomentService(repository);
+
+    Moment moment = service.createMoment(
+            "Título antiguo",
+            "Descripción antigua",
+            Emotion.TRISTEZA,
+            LocalDate.of(2026, 8, 1));
+
+    boolean updated = service.updateMoment(
+            moment.getId(),
+            "Título nuevo",
+            "Descripción nueva",
+            Emotion.ALEGRIA,
+            LocalDate.of(2026, 8, 10));
+
+    assertTrue(updated);
+    assertEquals("Título nuevo", moment.getTitle());
+    assertEquals("Descripción nueva", moment.getDescription());
+    assertEquals(Emotion.ALEGRIA, moment.getEmotion());
+    assertEquals(LocalDate.of(2026, 8, 10), moment.getMomentDate());
+}
+
+@Test
+void shouldReturnFalseWhenUpdatingNonExistingMoment() {
+
+    MomentRepository repository = new MomentRepository();
+    MomentService service = new MomentService(repository);
+
+    boolean updated = service.updateMoment(
+            999,
+            "Título",
+            "Descripción",
+            Emotion.MIEDO,
+            LocalDate.of(2026, 8, 10));
+
+    assertFalse(updated);
+}
 }
