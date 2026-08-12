@@ -13,8 +13,7 @@ import org.factoriaf5.project_inside_out.repository.MomentRepository;
 import org.factoriaf5.project_inside_out.service.MomentService;
 import org.junit.jupiter.api.Test;
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+
 public class MomentServiceTest {
 
     @Test
@@ -86,5 +85,54 @@ void shouldReturnFalseWhenDeletingNonExistingMoment() {
     boolean deleted = service.deleteMoment(999);
 
     assertFalse(deleted);
+}
+@Test
+void shouldFilterMomentsByEmotion() {
+
+    MomentRepository repository = new MomentRepository();
+    MomentService service = new MomentService(repository);
+
+    service.createMoment(
+            "Día genial",
+            "Todo salió bien",
+            Emotion.ALEGRIA,
+            LocalDate.of(2026, 8, 1));
+
+    service.createMoment(
+            "Día triste",
+            "No fue mi mejor día",
+            Emotion.TRISTEZA,
+            LocalDate.of(2026, 8, 2));
+
+    List<Moment> moments = service.getMomentsByEmotion(Emotion.ALEGRIA);
+
+    assertEquals(1, moments.size());
+    assertEquals(Emotion.ALEGRIA, moments.get(0).getEmotion());
+}
+
+@Test
+void shouldFilterMomentsByDate() {
+
+    MomentRepository repository = new MomentRepository();
+    MomentService service = new MomentService(repository);
+
+    LocalDate date = LocalDate.of(2026, 8, 5);
+
+    service.createMoment(
+            "Primer momento",
+            "Descripción uno",
+            Emotion.ALEGRIA,
+            date);
+
+    service.createMoment(
+            "Otro día",
+            "Descripción dos",
+            Emotion.MIEDO,
+            LocalDate.of(2026, 8, 6));
+
+    List<Moment> moments = service.getMomentsByDate(date);
+
+    assertEquals(1, moments.size());
+    assertEquals(date, moments.get(0).getMomentDate());
 }
 }
