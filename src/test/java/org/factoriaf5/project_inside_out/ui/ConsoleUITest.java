@@ -255,4 +255,35 @@ void shouldShowMessageWhenUpdateMomentDoesNotExist() {
 
     consoleUI.start();
 }
+@Test
+void shouldFilterMomentsByEmotion() {
+
+    String input =
+            "insideout123\n"
+                    + "5\n"
+                    + "1\n"
+                    + "1\n"
+                    + "7\n";
+
+    System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+    MomentService momentService = mock(MomentService.class);
+    AuthenticationService authenticationService =
+            mock(AuthenticationService.class);
+    CsvExportService csvExportService =
+            mock(CsvExportService.class);
+
+    when(authenticationService.authenticate("insideout123"))
+            .thenReturn(true);
+
+    when(momentService.getMomentsByEmotion(Emotion.ALEGRIA))
+            .thenReturn(java.util.List.of());
+
+    ConsoleUI consoleUI = new ConsoleUI(
+            momentService,
+            authenticationService,
+            csvExportService);
+
+    consoleUI.start();
+}
 }
