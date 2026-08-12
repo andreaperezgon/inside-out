@@ -317,4 +317,5 @@ void shouldFilterMomentsByDate() {
 
     consoleUI.start();
 }
+
 }
