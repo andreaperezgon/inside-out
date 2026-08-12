@@ -1,57 +1,33 @@
-# Project Inside Out
+# 🎭 Project Inside Out - Mi Diario
 
-## Instrucciones
-Se os ha encargado la creación de una aplicación de consola con la cual el usuario podrá gestionar momentos vividos, Mi Diario. Cada momento tendrá una emoción asignada junto con la fecha de cuando ocurrio.
+Aplicación de consola desarrollada en **Java** que permite gestionar momentos vividos y asociarlos a diferentes emociones.
 
-Cada momento vivído tendrá un identificador, un título, una descripción, una emoción, fecha del momento, fecha de creación, fecha de modificación.
+Cada momento contiene un identificador único, título, descripción, emoción, fecha en la que ocurrió, fecha de creación y fecha de modificación.
 
-Listado de emociones:
-1. Alegría
-2. Tristeza
-3. Ira
-4. Asco
-5. Miedo
-6. Ansiedad
-7. Envidia
-8. Vergüenza
-9. Aburrimiento
-10. Nostalgia
-
-Por cada historia de usuario se deberán redactar los criterios de aceptación.
+El proyecto ha sido desarrollado aplicando separación de responsabilidades, pruebas unitarias y control de cobertura de código.
 
 ---
 
-## Historias de usuario
-1. COMO usuario QUIERO añadir un momento vivido PARA poder visualisarlo cuando lo necesite recordar
+## ✨ Funcionalidades
 
-2. COMO usuario QUIERO recuperar la lista de lo momentos vividos registrados PARA poder repasarlos
+La aplicación permite:
 
-3. COMO usuario QUIERO suprimir un momento vivido PARA evitar duplicados y mantener la lista de momentos organizada
-
-4. COMO usuario QUIERO obtener los momentos vividos según su emoción PARA poder visualizarlos
-
-5. COMO usuario QUIERO obtener los momentos vividos en un mes determinado
-
-6. COMO usuario QUIERO salir del programa PARA poder iniciar otro
+* 🔐 Acceder al diario mediante contraseña.
+* ➕ Añadir nuevos momentos vividos.
+* 📖 Visualizar todos los momentos registrados.
+* 🗑️ Eliminar un momento mediante su identificador.
+* ✏️ Modificar un momento existente.
+* 😊 Filtrar momentos por emoción.
+* 📅 Filtrar momentos por fecha.
+* 📄 Exportar todos los momentos a un archivo CSV.
+* 🚪 Salir de la aplicación.
 
 ---
 
-## Ejemplo de interacción con la consola
+## 😊 Emociones disponibles
 
-```
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 1
+Cada momento tiene asociada una de las siguientes emociones:
 
-Ingrese el título: Un día en el parque de atracciones
-Ingresa la fecha (dd/mm/year): 01/05/2024
-Ingrese la descripción: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros vel massa scelerisque convallis interdum ut purus.
-
-Selecciona una emoción:
 1. Alegría
 2. Tristeza
 3. Ira
@@ -62,112 +38,314 @@ Selecciona una emoción:
 8. Vergüenza
 9. Aburrimiento
 10. Nostalgia
-Ingrese su opción: 1
-Momento vivído añadido correctamente.
 
-My diario:
+---
+
+## 🖥️ Menú de la aplicación
+
+Una vez autenticado, el usuario puede acceder al menú principal:
+
+```text
+===== MI DIARIO =====
 1. Añadir momento
-2. Ver todos los momentos disponibles
+2. Ver todos los momentos
 3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 2
-
-Lista de momentos vividos:
-1. Ocurrio el: 01/01/2024. Título: Un día en el parque de atracciones. Descripción: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros vel massa scelerisque convallis interdum ut purus. Emoción: Alegría
-
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 3
-
-Ingresa el identificador del momento: 1
-Momento vivído eliminado correctamente.
-
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 4
-
-Filtar por ...:
-1. Emoción
-2. Fecha
-Ingrese una opción: 1
-
-Selecciona una emoción:
-1. Alegría
-2. Tristeza
-3. Ira
-4. Asco
-5. Miedo
-6. Ansiedad
-7. Envidia
-8. Vergüenza
-9. Aburrimiento
-10. Nostalgia
-Ingrese su opción: 1
-
-Lista de momentos vividos:
-1. Ocurrio el: 01/01/2024. Título: Un día en el parque de atracciones. Descripción: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros vel massa scelerisque convallis interdum ut purus. Emoción: Alegría
-
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 4
-
-Filtrar por ...:
-1. Emoción
-2. Fecha
-Ingrese una opción: 2
-
-Ingrese la fecha (dd/mm/year): 01/01/2024
-
-Lista de momentos vividos:
-1. Ocurrio el: 01/01/2024. Título: Un día en el parque de atracciones. Descripción: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros vel massa scelerisque convallis interdum ut purus. Emoción: Alegría
-
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 5
-
-Hasta la próxima!!!
+4. Modificar un momento
+5. Filtrar momentos
+6. Exportar momentos a CSV
+7. Salir
+Seleccione una opción:
 ```
 
 ---
 
-## Refinamiento (Proximamente)
+## 🔐 Acceso protegido
+
+Antes de acceder al diario, la aplicación solicita una contraseña.
+
+Si la autenticación es correcta, el usuario puede acceder al menú principal. En caso contrario, se muestra un mensaje indicando que la contraseña es incorrecta.
+
+Esta funcionalidad forma parte de los refinamientos añadidos al proyecto.
 
 ---
 
-## 🏁 Rúbrica de evaluación
-- <strong>Interfaz de usuario</strong>
-    - La interfaz de usuario permite añadir (10%)
-    - La interfaz de usuario permite visualizar todos los momentos (10%)
-    - La interfaz de usuario permite eliminar un momento (10%)
-    - La interfaz de usuario permite filtrar por emoción (10%)
-    - La interfaz de usuario permite filtrar por fecha (10%)
+## 💾 Gestión de los momentos
 
-- <strong>Persistencia de datos</strong>
-    - Se hace un uso adecuado de la interface Map\<E>. (10%)
+Cada momento vivido contiene:
 
-- <strong>Código y Buenas Prácticas</strong>
-    - Tests de cobertura mínimo un 70% (10%)
-    - El código está bien estructurado (10%)
-    - Correcta separación de responsabiidades. S de "SOLID" (10%)
+* Identificador.
+* Título.
+* Descripción.
+* Emoción.
+* Fecha del momento.
+* Fecha de creación.
+* Fecha de modificación.
 
-- Documentación: Readme debidamente trabajado (10%)
+Los momentos se almacenan durante la ejecución de la aplicación utilizando:
 
-- Si el programa presenta errores de compilación se calificará el proyecto con 0 pts
+```java
+Map<Integer, Moment>
+```
 
+El identificador permite localizar cada momento para posteriormente consultarlo, modificarlo o eliminarlo.
+
+---
+
+## 🔎 Filtrado de momentos
+
+La aplicación permite consultar los momentos registrados mediante dos tipos de filtros:
+
+### Por emoción
+
+El usuario selecciona una de las emociones disponibles y se muestran los momentos asociados a ella.
+
+### Por fecha
+
+El usuario introduce una fecha y se muestran los momentos registrados para dicha fecha.
+
+---
+
+## ✏️ Modificación de momentos
+
+El usuario puede modificar un momento existente indicando su identificador.
+
+Es posible actualizar:
+
+* Título.
+* Descripción.
+* Emoción.
+* Fecha del momento.
+
+Cuando se realiza una modificación, también se actualiza automáticamente la fecha de modificación del momento.
+
+---
+
+## 📄 Exportación a CSV
+
+La aplicación permite exportar los momentos almacenados a un archivo:
+
+```text
+momentos.csv
+```
+
+El CSV contiene los siguientes campos:
+
+```text
+id,titulo,descripcion,emocion,fechaMomento,fechaCreacion,fechaModificacion
+```
+
+De esta forma, los momentos pueden conservarse o consultarse fuera de la aplicación.
+
+---
+
+## 🧱 Arquitectura del proyecto
+
+El código está organizado en diferentes paquetes según su responsabilidad:
+
+```text
+src/
+├── main/
+│   └── java/
+│       └── org/factoriaf5/project_inside_out/
+│           ├── model/
+│           │   ├── Emotion.java
+│           │   └── Moment.java
+│           ├── repository/
+│           │   └── MomentRepository.java
+│           ├── service/
+│           │   ├── AuthenticationService.java
+│           │   ├── CsvExportService.java
+│           │   └── MomentService.java
+│           ├── ui/
+│           │   └── ConsoleUI.java
+│           └── App.java
+│
+└── test/
+    └── java/
+        └── org/factoriaf5/project_inside_out/
+            └── ...
+```
+
+### Responsabilidades
+
+**Model**
+
+Contiene las clases que representan los datos de la aplicación:
+
+* `Moment`
+* `Emotion`
+
+**Repository**
+
+Gestiona el almacenamiento y recuperación de los momentos mediante un `Map`.
+
+**Service**
+
+Contiene la lógica de negocio:
+
+* Gestión de momentos.
+* Autenticación.
+* Exportación a CSV.
+
+**UI**
+
+`ConsoleUI` gestiona la interacción entre el usuario y la aplicación mediante la consola.
+
+**App**
+
+Es el punto de entrada de la aplicación y se encarga de crear y conectar sus diferentes componentes.
+
+Esta estructura permite mantener una correcta **separación de responsabilidades**, siguiendo el principio de responsabilidad única (**SRP**) de SOLID.
+
+---
+
+## 🚀 Refinamientos implementados
+
+Además de las funcionalidades iniciales solicitadas, se han desarrollado tres mejoras:
+
+### ✏️ Modificar un momento vivido
+
+Permite modificar los datos de un momento previamente registrado.
+
+### 📄 Generar un archivo CSV
+
+Permite exportar todos los momentos almacenados a un archivo CSV.
+
+### 🔐 Acceso mediante contraseña
+
+Protege el acceso al diario mediante autenticación.
+
+---
+
+## 🗂️ Gestión del proyecto
+
+El desarrollo del proyecto se organiza mediante **historias de usuario y criterios de aceptación**.
+
+Las historias principales y los refinamientos se gestionan mediante **Jira**, permitiendo visualizar y documentar las funcionalidades desarrolladas durante el proyecto.
+
+> La captura del tablero de Jira se añadirá a esta sección una vez finalizada su organización.
+
+---
+
+## 🛠️ Tecnologías utilizadas
+
+* Java 21
+* Maven
+* JUnit 5
+* Mockito
+* JaCoCo
+* Git
+* GitHub
+* Jira
+* Visual Studio Code
+
+---
+
+## 🧪 Tests
+
+El proyecto dispone de pruebas automatizadas para comprobar el funcionamiento de sus diferentes componentes.
+
+Se han realizado pruebas sobre:
+
+* Creación de momentos.
+* Visualización de momentos.
+* Eliminación de momentos.
+* Modificación de momentos.
+* Filtrado por emoción.
+* Filtrado por fecha.
+* Autenticación.
+* Exportación a CSV.
+* Interacción con las diferentes opciones de la interfaz de consola.
+
+Para las pruebas de `ConsoleUI` se utiliza **Mockito** para simular sus dependencias.
+
+Los tests pueden ejecutarse mediante:
+
+```bash
+mvn test
+```
+
+Para limpiar el proyecto y ejecutar nuevamente todas las pruebas:
+
+```bash
+mvn clean test
+```
+
+---
+
+## 📊 Cobertura de código
+
+La cobertura de código se analiza mediante **JaCoCo**.
+
+El proyecto alcanza una cobertura total aproximada del:
+
+### ✅ 91%
+
+Esto supera el mínimo del **70%** establecido en los requisitos del proyecto.
+
+El informe generado por JaCoCo puede consultarse en:
+
+```text
+target/site/jacoco/index.html
+```
+
+---
+
+## ▶️ Ejecución del proyecto
+
+### Requisitos
+
+Para ejecutar el proyecto es necesario disponer de:
+
+* Java 21
+* Maven
+* Git
+
+### Clonar el repositorio
+
+```bash
+git clone URL_DEL_REPOSITORIO
+```
+
+### Acceder al proyecto
+
+```bash
+cd project-java-consoleapp-inside-out
+```
+
+### Ejecutar los tests
+
+```bash
+mvn clean test
+```
+
+### Ejecutar la aplicación
+
+La aplicación se inicia desde la clase:
+
+```text
+App.java
+```
+
+---
+
+## 📌 Estado del proyecto
+
+✅ Funcionalidades principales implementadas
+✅ Refinamientos implementados
+✅ Persistencia mediante `Map`
+✅ Separación de responsabilidades
+✅ Tests unitarios
+✅ Mockito
+✅ Cobertura superior al 70%
+✅ Exportación CSV
+✅ Autenticación
+✅ Compilación correcta
+
+---
+
+## 👩‍💻 Autora
+
+**Andrea Pérez González**
+
+Proyecto desarrollado durante la formación de **Factoría F5**.
