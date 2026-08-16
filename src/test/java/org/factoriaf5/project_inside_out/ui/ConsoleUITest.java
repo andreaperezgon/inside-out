@@ -317,5 +317,30 @@ void shouldFilterMomentsByDate() {
 
     consoleUI.start();
 }
+@Test
+void shouldShowInvalidOption() {
 
+    String input =
+            "insideout123\n"
+                    + "99\n"
+                    + "7\n";
+
+    System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+    MomentService momentService = mock(MomentService.class);
+    AuthenticationService authenticationService =
+            mock(AuthenticationService.class);
+    CsvExportService csvExportService =
+            mock(CsvExportService.class);
+
+    when(authenticationService.authenticate("insideout123"))
+            .thenReturn(true);
+
+    ConsoleUI consoleUI = new ConsoleUI(
+            momentService,
+            authenticationService,
+            csvExportService);
+
+    consoleUI.start();
+}
 }

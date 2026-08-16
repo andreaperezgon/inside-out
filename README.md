@@ -223,8 +223,7 @@ El desarrollo del proyecto se organiza mediante **historias de usuario y criteri
 
 Las historias principales y los refinamientos se gestionan mediante **Jira**, permitiendo visualizar y documentar las funcionalidades desarrolladas durante el proyecto.
 
-> La captura del tablero de Jira se añadirá a esta sección una vez finalizada su organización.
-
+![jira](images/historiasdeusuario.png)
 ---
 
 ## 🛠️ Tecnologías utilizadas
