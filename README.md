@@ -317,6 +317,134 @@ cd project-java-consoleapp-inside-out
 ```bash
 mvn clean test
 ```
+## 📊 Diagramas UML
+
+Para representar la estructura y el funcionamiento de la aplicación se han realizado tres diagramas UML: diagrama de casos de uso, diagrama de secuencia y diagrama de clases.
+
+### 👤 Diagrama de casos de uso
+
+Este diagrama representa las principales acciones que puede realizar el usuario dentro de la aplicación.
+
+```mermaid
+flowchart LR
+    U[Usuario]
+
+    U --> A[Iniciar sesión]
+    U --> B[Crear momento]
+    U --> C[Ver momentos]
+    U --> D[Modificar momento]
+    U --> E[Eliminar momento]
+    U --> F[Filtrar por emoción]
+    U --> G[Filtrar por mes]
+    U --> H[Exportar momentos a CSV]
+    U --> I[Salir]
+```
+
+### 🔄 Diagrama de secuencia
+
+Este diagrama representa el proceso que sigue la aplicación cuando el usuario crea un nuevo momento, desde la introducción de los datos hasta su almacenamiento.
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant UI as ConsoleUI
+    participant S as MomentService
+    participant R as MomentRepository
+
+    Usuario->>UI: Selecciona "Crear momento"
+    UI->>Usuario: Solicita título, descripción, emoción y fecha
+    Usuario->>UI: Introduce los datos
+    UI->>S: createMoment(...)
+    S->>R: save(moment)
+    R-->>S: Momento guardado
+    S-->>UI: Devuelve el momento creado
+    UI-->>Usuario: Muestra confirmación
+```
+
+### 🧩 Diagrama de clases
+
+Este diagrama muestra las principales clases del proyecto, sus atributos y las relaciones existentes entre ellas.
+
+```mermaid
+classDiagram
+
+    class App {
+        +main(String[] args)
+    }
+
+    class ConsoleUI {
+        -Scanner scanner
+        -MomentService service
+        -AuthenticationService authService
+        -CsvExportService csvService
+        +start()
+    }
+
+    class MomentService {
+        -MomentRepository repository
+        +createMoment()
+        +listMoments()
+        +deleteMoment()
+        +updateMoment()
+        +filterByEmotion()
+        +filterByMonth()
+    }
+
+    class MomentRepository {
+        -Map~Integer, Moment~ moments
+        +save()
+        +findById()
+        +findAll()
+        +deleteById()
+    }
+
+    class Moment {
+        -int id
+        -String title
+        -String description
+        -Emotion emotion
+        -LocalDate momentDate
+        -LocalDateTime createdAt
+        -LocalDateTime updatedAt
+    }
+
+    class Emotion {
+        <<enumeration>>
+        ALEGRIA
+        TRISTEZA
+        IRA
+        ASCO
+        MIEDO
+        ANSIEDAD
+        ENVIDIA
+        VERGUENZA
+        ABURRIMIENTO
+        NOSTALGIA
+    }
+
+    class AuthenticationService {
+        -String PASSWORD
+        +authenticate(String password)
+    }
+
+    class CsvExportService {
+        +exportToCsv()
+    }
+
+    App --> ConsoleUI
+    App --> MomentService
+    App --> MomentRepository
+    App --> AuthenticationService
+    App --> CsvExportService
+
+    ConsoleUI --> MomentService
+    ConsoleUI --> AuthenticationService
+    ConsoleUI --> CsvExportService
+
+    MomentService --> MomentRepository
+    MomentRepository --> Moment
+    Moment --> Emotion
+```
 
 ### Ejecutar la aplicación
 
